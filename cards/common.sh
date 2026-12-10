@@ -161,6 +161,4 @@ function gg_add_frame {
 
     lw=$(bc <<< "1.5*${p_lh}")
     lh=$(bc <<< "1.5*${p_lh}")
-
-    composite -geometry ${lw}x${lh}+${x0}+${y0} ../logo/ggml-logo-transparent.png ${fname} ${fname}
 }
