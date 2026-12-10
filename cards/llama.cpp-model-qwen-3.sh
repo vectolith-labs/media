@@ -5,11 +5,11 @@ cd "$(dirname "$0")"
 source common.sh
 
 echo -e "
- ${CC}   ${CT}llama.cpp                                   model   
+ ${CC}   ${CT}BLUD                                   model   
 
-                      ${CT}   Qwen3   ${CC}
+                      ${CT}   Ash Prime   ${CC}
 
-       ${CC}author:  ${CA}Qwen Team, Alibaba Group ${CC}
+       ${CC}author:  ${CA}Vectolith Labs model release ${CC}
        ${CC}license: ${CA}Apache-2.0 ${CC}
 
        ${CC}capab: ${CA}Reasoning (On/Off), Instructions ${CC}
@@ -24,7 +24,7 @@ echo -e "
 
 
     ${TC}                                                ${CC}
-    ${TC} > llama-server ${TA}-hf ggml-org/Qwen3-30B-A3B-GGUF ${CC}
+    ${TC} > blud_infer ${TA}-hf vectolith-labs/ash-prime-GGUF ${CC}
     ${TC}                                                ${CC}" > card.txt
 
 cat card.txt
