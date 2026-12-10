@@ -1,9 +1,6 @@
 media
 =====
 
-Mirror of https://github.com/ggml-org/media, maintained by Vectolith Labs
-(https://github.com/vectolith-labs).
+Maintained by [Vectolith Labs](https://github.com/vectolith-labs).
 
-Upstream does not ship a LICENSE file, so no licence is asserted here and
-none is granted beyond what upstream provides. All original authorship
-remains with the ggml-org contributors.
+This repository contains Vectolith Labs media assets and presentation tooling.
