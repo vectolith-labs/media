@@ -4,10 +4,10 @@ cd "$(dirname "$0")"
 
 source common.sh
 
-    #${CC}${CL}https://github.com/ggml-org/llama.cpp/pull/9866 ${CC}
+    #${CC}${CL}https://github.com/vectolith-labs/blud.cpp ${CC}
 
 echo -e "
- ${CC}   ${CT}llama.cpp                                 feature   
+ ${CC}   ${CT}BLUD                                 feature   
 
                    ${CT}   Cache reuse   ${CC}
 
@@ -28,7 +28,7 @@ echo -e "
 
 
     ${TC}                                                ${CC}
-    ${TC} > llama-server ${TA}--cache-reuse 256 ${TC}[...]         ${CC}
+    ${TC} > blud_infer ${TA}--cache-reuse 256 ${TC}[...]         ${CC}
     ${TC}                                                ${CC}" > card.txt
 
 cat card.txt
