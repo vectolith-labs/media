@@ -5,7 +5,7 @@ cd "$(dirname "$0")"
 source common.sh
 
 echo -e "
- ${CC}   ${CT}llama.cpp                                model   
+ ${CC}   ${CT}BLUD                                model   
 
               ${CT}   Nomic Embed Text V2   ${CC}
 
@@ -21,8 +21,8 @@ echo -e "
 
 
     ${TC}                                             ${CC}
-    ${TC}  > llama-server                             ${CC}
-    ${TC}      ${TA}-hf ggml-org/Nomic-Embed-Text-V2-GGUF  ${CC}
+    ${TC}  > blud_infer                             ${CC}
+    ${TC}      ${TA}-hf vectolith-labs/ash-prime-GGUF  ${CC}
     ${TC}      --ctx-size 2048 --embeddings           ${CC}
     ${TC}                                             ${CC}
 " > card.txt
