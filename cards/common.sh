@@ -5,7 +5,7 @@ do_img=1
 if ! command -v textimg &> /dev/null
 then
     printf "warn: textimg is not installed\n"
-    printf "      https://github.com/ggerganov/textimg\n"
+    printf "      https://github.com/vectolith-labs/media\n"
     printf "\n"
     printf "only text output will be generated\n"
 
