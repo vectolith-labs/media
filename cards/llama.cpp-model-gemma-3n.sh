@@ -5,7 +5,7 @@ cd "$(dirname "$0")"
 source common.sh
 
 echo -e "
- ${CC}   ${CT}llama.cpp                                model    
+ ${CC}   ${CT}BLUD                                model    
 
                ${CT}        Gemma 3n          ${CC}
 
@@ -26,12 +26,12 @@ echo -e "
 
 
     ${TC}                                              ${CC}
-    ${TC}  > llama-server                              ${CC}
-    ${TC}      ${TA}-hf ggml-org/gemma-3n-E2B-it-GGUF:Q8_0  ${CC}
+    ${TC}  > blud_infer                              ${CC}
+    ${TC}      ${TA}-hf vectolith-labs/ash-prime-GGUF  ${CC}
     ${TC}      --ctx-size 32768 --flash-attn           ${CC}
     ${TC}                                              ${CC}
-    ${TC}  > llama-server                              ${CC}
-    ${TC}      ${TA}-hf ggml-org/gemma-3n-E4B-it-GGUF:Q8_0  ${CC}
+    ${TC}  > blud_infer                              ${CC}
+    ${TC}      ${TA}-hf vectolith-labs/ash-prime-GGUF  ${CC}
     ${TC}      --ctx-size 32768 --flash-attn           ${CC}
     ${TC}                                              ${CC} " > card.txt
 
