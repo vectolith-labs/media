@@ -1,6 +1,6 @@
 # media
 
-Social media stuff.
+Vectolith Labs media assets, cards, fonts, and branding materials.
 
 ## Examples
 
@@ -8,6 +8,6 @@ Social media stuff.
 ./cards/llama.cpp-feature-cache-reuse.sh && open ./cards/output.png
 ```
 
-![llama cpp-feature-cache-reuse](cards/llama.cpp-feature-cache-reuse.png)
+![BLUD feature card](cards/llama.cpp-feature-cache-reuse.png)
 
-Forked from https://github.com/ggml-org/media, original copyright retained (no LICENSE file in the upstream repo).
+See [vectolith-labs/blud.cpp](https://github.com/vectolith-labs/blud.cpp) for the native runtime.
