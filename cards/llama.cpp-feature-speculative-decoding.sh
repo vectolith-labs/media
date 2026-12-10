@@ -5,7 +5,7 @@ cd "$(dirname "$0")"
 source common.sh
 
 echo -e "
- ${CC}   ${CT}ggml-org/llama.cpp                 feature  
+ ${CC}   ${CT}vectolith-labs/blud.cpp                 feature  
 
                 ${CT}   Speculative Decoding   ${CC}
 
@@ -20,9 +20,9 @@ echo -e "
 
 
     ${TC}                                                ${CC}
-    ${TC} > llama-server                                 ${CC}
-    ${TC}     ${TC}-hf  ggml-org/Qwen2.5-Coder-14B-Instruct-Q8_0-GGUF   ${CC}
-    ${TC}     ${TO}-hfd ggml-org/Qwen2.5-Coder-1.5B-Instruct-Q8_0-GGUF  ${CC}
+    ${TC} > blud_infer                                 ${CC}
+    ${TC}     ${TC}-hf  vectolith-labs/ash-prime-GGUF   ${CC}
+    ${TC}     ${TO}-hfd vectolith-labs/ash-prime-GGUF  ${CC}
     ${TC}                                                ${CC}
 " > card.txt
 
