@@ -1,36 +1,57 @@
 # media
 
-Vectolith Labs media assets: terminal feature and model cards, the brand marks, the monospace font the cards use, and the tooling that syncs renders into the organisation site.
+Vectolith Labs media: terminal-style model and feature cards for blud.cpp, the
+brand marks, and the tooling that renders cards and syncs them into the
+organisation site.
 
 ## Layout
 
 - `logo/` — Vectolith marks as SVG and PNG, light and dark
-- `cards/` — card scripts for [blud.cpp](https://github.com/vectolith-labs/blud.cpp); each script prints the card as text and, when `textimg` is installed, writes a matching PNG
-- `fonts/ProFontWinTweaked/` — the monospace font used by the cards, under its own license
+- `cards/` — card scripts for [blud.cpp](https://github.com/vectolith-labs/blud.cpp), plus the renderer they share
 - `scripts/sync-to-site.sh` — copies rendered cards into `vectolith-labs/vectolith-labs.github.io`
 
 ## Rendering a card
 
-Each card is a shell script that sources `cards/common.sh`, emits the card text, and pipes it through `textimg` and ImageMagick. Requires `textimg` and `magick` on `PATH` for image output.
+Each card script writes its text and hands it to `cards/_card.sh`, which draws
+the frame and the shell bar with ImageMagick. Requirements: `bash`,
+`magick` and `fontconfig` with a monospace font installed. Nothing else.
 
 ```sh
-./cards/blud-model-ash-prime.sh
+./cards/blud-model-ash-prime.sh          # writes cards/blud-model-ash-prime.png
+./cards/render-all.sh                    # every card
+CARD_SCALE=6 CARD_WIDTH=2400 ./cards/render-all.sh   # bigger render
 ```
 
-That prints the card and, if `textimg` is available, writes `cards/blud-model-ash-prime.png`.
+The script also prints the card text, so it is readable in a terminal without
+rendering anything.
+
+### Card text format
+
+Card scripts pass plain text to `card_render`. The first character of a line
+sets its style:
+
+- `@` heading, accent colour
+- `#` note, dim
+- `~` label, then a TAB, then the value — labels are dim, values ink, and all labels are padded to the same width
+- `>` shell line: light monospace on a dark bar
+- `|` ink line
+- empty line: spacer
 
 ## Cards
 
 - `blud-model-ash-prime.sh` — Ash Prime model card
 - `blud-feature-gguf.sh` — native GGUF loading
 - `blud-feature-sampling.sh` — sampler and generation options
-- `blud-feature-arch.sh` — supported GGUF architectures
+- `blud-feature-arch.sh` — supported GGUF architectures and kernels
 
-Card copy describes only what blud.cpp actually implements. When a feature lands in the runtime, add the card with it.
+Card copy describes only what blud.cpp actually implements. When a feature lands
+in the runtime, add the card with it.
 
 ## Brand
 
-`logo/vectolith-mark.svg` is the canonical mark. The `-black` and `-white` SVGs are single-colour variants for light and dark surfaces; the 1024px PNGs are for avatars and cards.
+`logo/vectolith-mark.svg` is the canonical mark. The `-black` and `-white`
+SVGs are single-colour variants for light and dark surfaces; the 1024px PNGs are
+for avatars and cards.
 
 ## License
 

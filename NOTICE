@@ -1,13 +1,10 @@
 media
 Copyright (c) 2026 Ganiyu (vectolith-labs)
 
-The card rendering helpers in cards/common.sh are adapted from the media
-repository of ggml-org (MIT License, Copyright (c) 2023-2025 Georgi Gerganov),
-rewritten for Vectolith Labs branding and for blud.cpp terminology.
+Everything in this repository — card text, card scripts, the renderer in
+cards/_card.sh, the brand marks and the sync tooling — is original to Vectolith
+Labs and released under the MIT license in LICENSE.
 
-"ProFontWindows.ttf" in fonts/ProFontWinTweaked/ is distributed under its own
-license; see fonts/ProFontWinTweaked/LICENSE and readme.txt. It is included
-unmodified.
-
-All other content in this repository — card copy, card scripts, brand marks and
-sync tooling — is original to Vectolith Labs.
+No font files are bundled. Cards render with a monospace font resolved at run
+time through fontconfig, so the font stays under whatever license the host
+system ships it with.

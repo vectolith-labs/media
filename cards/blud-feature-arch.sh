@@ -1,44 +1,21 @@
-#!/bin/bash
+#!/usr/bin/env bash
+#
+# Renders cards/blud-feature-arch.png from the card text below.
 
-cd "$(dirname "$0")"
+set -euo pipefail
 
-source common.sh
+source "$(dirname "${BASH_SOURCE[0]}")/_card.sh"
 
-echo -e "
- ${CC}   ${CT}vectolith-labs/blud.cpp                 feature  
+card_render blud-feature-arch <<'EOF'
+@ architecture
+# vectolith-labs/blud.cpp
 
-                  ${CT}   Architecture dispatch   ${CC}
+| One dispatch layer over per-ISA kernels.
+| Scalar path stays as the reference.
 
-        ${CC}embedding -> transformer layers -> output ${CC}
-        ${CC}norm  ${CA}RMSNorm ${CC}
-        ${CC}attn  ${CA}grouped-query, RoPE ${CC}
-        ${CC}ffn   ${CA}SwiGLU ${CC}
-        ${CC}quant ${CA}f16, Q8_0, Q4_K_M ${CC}
-
-        ${CC}supported GGUF architectures:${CC}
-        ${CC}${CA}llama${CC}  ${CA}mistral${CC}  ${CA}qwen2${CC}  ${CA}qwen3${CC}${CC}
-
-
-        ${TC}                                              ${CC}
-        ${TC} > blud_infer ${TA}model.gguf ${TO}--system${TA} \"be brief\" ${CC}
-        ${TC}     ${CA}\"prompt\"                            ${CC}
-        ${TC}                                              ${CC}
-    " > card.txt
-
-cat card.txt
-
-echo -e "${C0}"
-
-if [ $do_img -eq 1 ]; then
-    cat card.txt | textimg --background 238,238,238,0 -F $p_fs -o output.png -f ../fonts/ProFontWinTweaked/ProFontWindows.ttf
-
-    vl_add_frame output.png
-
-    magick output.png -resize 1200x $(basename "$0" .sh).png
-
-    printf "Image saved as $(basename "$0" .sh).png\n"
-else
-    :
-fi
-
-exit 0
+~ x86-64	AVX2, AVX-512
+~ arm64	NEON
+~ fallback	scalar
+~ dtypes	F32, F16, Q8_0, K-quants
+~ build	cmake -DCMAKE_BUILD_TYPE=Release
+EOF

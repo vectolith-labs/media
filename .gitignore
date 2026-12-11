@@ -1,1 +1,5 @@
-.DS_Store
+# rendered artifacts and card text dumps
+cards/*.png
+cards/*.txt
+cards/output.png
+temp*.png
