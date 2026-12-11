@@ -2,6 +2,12 @@
 
 do_img=1
 
+if ! command -v bc &> /dev/null
+then
+    printf "error: bc is required\n"
+    exit 1
+fi
+
 if ! command -v textimg &> /dev/null
 then
     printf "warn: textimg is not installed\n"
@@ -18,7 +24,7 @@ C0="\x1b[0m"
 #CT="\x1b[48;2;155;255;255m\x1b[38;2;029;161;242m"
 CT="\x1b[49m\x1b[0m\x1b[38;2;000;000;000m"
 CR="\x1b[49m\x1b[0m\x1b[38;2;205;008;008m"
-CL="\x1b[49m\x1b[0m\x1b[38;2;035;008;165m"
+CL="\x1b[49m\x1b[0m\x1b[38;2;000;051;204m"
 
 CC="\x1b[49m\x1b[0m\x1b[38;2;080;080;080m"
 TC="\x1b[49m\x1b[1m\x1b[48;2;000;000;000m\x1b[38;2;238;238;238m"
@@ -60,7 +66,7 @@ p_fy0=$(bc <<< "0.90*${p_lh}")
 
 p_fr=$(bc <<< "8.0*${p_s}")
 
-function gg_add_frame {
+function vl_add_frame {
     fname=$1
 
     # bg

@@ -1,6 +1,13 @@
 media
-=====
+Copyright (c) 2026 Ganiyu (vectolith-labs)
 
-Maintained by [Vectolith Labs](https://github.com/vectolith-labs).
+The card rendering helpers in cards/common.sh are adapted from the media
+repository of ggml-org (MIT License, Copyright (c) 2023-2025 Georgi Gerganov),
+rewritten for Vectolith Labs branding and for blud.cpp terminology.
 
-This repository contains Vectolith Labs media assets and presentation tooling.
+"ProFontWindows.ttf" in fonts/ProFontWinTweaked/ is distributed under its own
+license; see fonts/ProFontWinTweaked/LICENSE and readme.txt. It is included
+unmodified.
+
+All other content in this repository — card copy, card scripts, brand marks and
+sync tooling — is original to Vectolith Labs.
